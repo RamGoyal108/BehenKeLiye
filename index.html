@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For My Sister Anshika 🌳</title>
+  <meta name="theme-color" content="#ff6b9b" />
+  <style>
+    :root {
+      --bg1:#cfeaff; --bg2:#ffe6f2;
+      --leaf:#34d399; --leaf-dark:#169c69;
+      --trunk:#8b5a2b; --branch:#6e4520; --accent:#e11d48;
+    }
+    *{box-sizing:border-box} html,body{height:100%}
+    body{
+      margin:0; padding:16px;
+      display:flex; align-items:center; justify-content:center;
+      background:linear-gradient(180deg,var(--bg1),var(--bg2));
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans';
+      color:#0f172a;
+    }
+    .card{
+      width:min(920px,100%);
+      background:rgba(255,255,255,.75); backdrop-filter:blur(6px);
+      border-radius:24px; box-shadow:0 10px 30px rgba(0,0,0,.15);
+      overflow:hidden;
+    }
+    header{padding:18px 16px 6px; text-align:center; font-weight:800;
+      font-size:clamp(22px,6vw,36px); color:var(--accent)}
+    .subtitle{ text-align:center; margin:0 0 10px; opacity:.8}
+    .stage{ position:relative; height:clamp(420px,85vw,620px); margin:8px; border-radius:20px;
+      background:linear-gradient(180deg,#bfe6ff,#f1f8ff); overflow:hidden}
+    /* Clouds */
+    .cloud{ position:absolute; top:6%; width:120px; height:40px; background:#fff; border-radius:40px;
+      filter:drop-shadow(0 6px 8px rgba(0,0,0,.08)); opacity:.75; animation:float 26s linear infinite}
+    .cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+    .cloud:before{width:60px;height:60px;left:-20px;top:-20px}
+    .cloud:after{width:70px;height:70px;right:-10px;top:-28px}
+    .c2{top:14%;left:-20%;width:160px;animation-duration:34s;opacity:.6}
+    .c3{top:2%;left:-30%;width:180px;animation-duration:42s;opacity:.5}
+    @keyframes float{from{transform:translateX(-40%)}to{transform:translateX(140%)}}
+    /* Tree */
+    .tree{ position:absolute; inset:0; display:grid; place-items:end center; pointer-events:none}
+    .tree-inner{ position:relative; width:min(540px,88%); height:min(540px,88%); margin-bottom:12px}
+    .trunk{ position:absolute; left:50%; transform:translateX(-50%); bottom:0; width:42px; height:44%;
+      background:linear-gradient(180deg,#7a4a1f,var(--trunk)); border-radius:10px; box-shadow:inset 0 0 0 2px rgba(255,255,255,.08)}
+    .branch{ position:absolute; height:10px; background:var(--branch); border-radius:8px;
+      box-shadow:inset 0 0 0 2px rgba(255,255,255,.08); transform-origin:left center}
+    .b1{ width:38%; left:46%; top:40%; transform:rotate(-18deg)}
+    .b2{ width:38%; right:46%; top:44%; transform:rotate(18deg)}
+    .b3{ width:32%; left:46%; top:56%; transform:rotate(12deg)}
+    .b4{ width:32%; right:46%; top:58%; transform:rotate(-12deg)}
+    .canopy{ position:absolute; left:50%; top:16%; transform:translateX(-50%);
+      width:90%; aspect-ratio:1/1; border-radius:50%;
+      background:radial-gradient(60% 60% at 50% 40%, #43e0a1, var(--leaf));
+      box-shadow: inset 0 -24px 0 rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.18);
+      overflow:hidden; animation:sway 6s ease-in-out infinite}
+    .canopy:after,.canopy:before{ content:""; position:absolute; border-radius:50%;
+      background:radial-gradient(70% 70% at 50% 60%, #1ac083, var(--leaf-dark)); opacity:.9}
+    .canopy:after{ inset:10% 8% 46% 8% } .canopy:before{ inset:52% 12% 8% 12%; opacity:.85 }
+    @keyframes sway{0%{transform:translateX(-50%) rotate(0)}50%{transform:translateX(-50%) rotate(1.2deg)}100%{transform:translateX(-50%) rotate(0)}}
+    /* Fruits */
+    .fruit{ position:absolute; font-size:clamp(22px,5.2vw,34px); transform:translate(-50%,-50%);
+      cursor:pointer; user-select:none; filter:drop-shadow(0 3px 3px rgba(0,0,0,.25)); transition:transform .15s ease; pointer-events:auto}
+    .fruit:active{ transform:translate(-50%,-50%) scale(.96)}
+    .fruit:before{ content:""; position:absolute; width:10px; height:12px; border-left:3px solid #2a6b2a;
+      left:48%; top:-2px; transform:translate(-50%,-90%) rotate(-12deg); }
+    /* Buttons */
+    .actions{ display:flex; gap:10px; padding:0 14px 16px; justify-content:center; flex-wrap:wrap }
+    .btn{ appearance:none; border:0; border-radius:999px; padding:10px 16px; font-weight:700;
+      background:linear-gradient(180deg,#ff6b9b,#ff2d6f); color:#fff; box-shadow:0 8px 18px rgba(225,29,72,.35)}
+    .btn:active{ transform:translateY(1px) }
+    .secondary{ background:linear-gradient(180deg,#6366f1,#4338ca); box-shadow:0 8px 18px rgba(67,56,202,.35) }
+    /* Modal */
+    .overlay{ position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:center; justify-content:center; padding:18px; z-index:20 }
+    .overlay.open{ display:flex }
+    .modal{ width:min(520px,95%); background:#fff; border-radius:20px; padding:18px 18px 14px; text-align:center; box-shadow:0 16px 44px rgba(0,0,0,.35); animation:pop .24s ease }
+    .modal h2{ margin:0 0 6px; color:var(--accent) } .modal p{ margin:8px 0 14px; font-size:18px }
+    .close{ background:#111827; color:#fff; border:0; padding:10px 14px; border-radius:999px; font-weight:700 }
+    @keyframes pop{ from{ transform:scale(.86); opacity:.5 } to{ transform:scale(1); opacity:1 } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <header>For My Sister Anshika 🌳</header>
+    <p class="subtitle">Tap a fruit for a cute quote 💬</p>
+    <div class="stage">
+      <div class="cloud" style="left:-10%"></div>
+      <div class="cloud c2"></div>
+      <div class="cloud c3"></div>
+      <div class="tree">
+        <div class="tree-inner">
+          <div class="trunk"></div>
+          <div class="branch b1"></div>
+          <div class="branch b2"></div>
+          <div class="branch b3"></div>
+          <div class="branch b4"></div>
+          <div class="canopy" id="canopy"></div>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="openGreeting">Open Greeting 🎁</button>
+      <button class="btn secondary" id="shareBtn">Share This 🔗</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <h2>For Anshika 💚</h2>
+      <p id="quoteText">You’re the sweetest sister ever!</p>
+      <button class="close" id="closeModal">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const quotes = [
+      "A sister is a forever friend.",
+      "Sisters share childhood memories and grown‑up dreams.",
+      "Side by side or miles apart, sisters stay close at heart.",
+      "You make ordinary days feel special.",
+      "Your smile is sunshine, Anshika!",
+      "You’re my safe place, always.",
+      "Sisters: different flowers from the same garden.",
+      "You always know how to make me laugh.",
+      "With you, even silence feels warm.",
+      "Your kindness inspires me every day.",
+      "You’re a blessing I’m grateful for.",
+      "Thanks for being my forever teammate.",
+      "You’re a star—always shining!",
+      "Your heart is pure gold, sis.",
+      "I’m lucky to have you, always.",
+      "You make our family brighter.",
+      "You’re my favorite story to tell.",
+      "We’re better together, always.",
+      "You’re priceless—never forget that.",
+      "Love you tons, Anshika!"
+    ];
+
+    // Fruit coordinates (percentages inside canopy)
+    const fruits = [
+      { emoji:"🍎", type:"apple", x:35, y:24 },
+      { emoji:"🍐", type:"pear",  x:58, y:22 },
+      { emoji:"🥭", type:"mango", x:45, y:28 },
+      { emoji:"🍎", type:"apple", x:28, y:36 },
+      { emoji:"🍐", type:"pear",  x:64, y:34 },
+      { emoji:"🥭", type:"mango", x:52, y:36 },
+      { emoji:"🍎", type:"apple", x:22, y:48 },
+      { emoji:"🍐", type:"pear",  x:70, y:46 },
+      { emoji:"🥭", type:"mango", x:58, y:50 },
+      { emoji:"🍎", type:"apple", x:32, y:54 },
+      { emoji:"🍐", type:"pear",  x:66, y:56 },
+      { emoji:"🥭", type:"mango", x:40, y:60 },
+      { emoji:"🍎", type:"apple", x:50, y:62 },
+      { emoji:"🍐", type:"pear",  x:60, y:64 },
+      { emoji:"🥭", type:"mango", x:30, y:66 },
+      { emoji:"🍎", type:"apple", x:42, y:44 },
+      { emoji:"🍐", type:"pear",  x:55, y:42 },
+      { emoji:"🥭", type:"mango", x:48, y:48 },
+      { emoji:"🍎", type:"apple", x:38, y:32 },
+      { emoji:"🍐", type:"pear",  x:62, y:30 }
+    ];
+
+    // Build fruits inside canopy and attach to 'branches' visually
+    const canopy = document.getElementById('canopy');
+
+    function placeFruit(f, i){
+      const el = document.createElement('div');
+      el.className = 'fruit ' + f.type;
+      el.textContent = f.emoji;
+      el.style.left = f.x + '%';
+      el.style.top  = f.y + '%';
+      el.title = 'Tap for a quote';
+      el.addEventListener('click', () => openModal(quotes[i % quotes.length]));
+      canopy.appendChild(el);
+    }
+
+    fruits.forEach(placeFruit);
+
+    // Modal logic
+    const overlay = document.getElementById('overlay');
+    const quoteText = document.getElementById('quoteText');
+    const openGreeting = document.getElementById('openGreeting');
+    const shareBtn = document.getElementById('shareBtn');
+    const closeModal = document.getElementById('closeModal');
+
+    function openModal(text){
+      quoteText.textContent = text;
+      overlay.classList.add('open');
+    }
+    function close(){
+      overlay.classList.remove('open');
+    }
+    overlay.addEventListener('click', (e)=>{ if(e.target === overlay) close(); });
+    closeModal.addEventListener('click', close);
+    openGreeting.addEventListener('click', ()=> openModal('Happy day, Anshika! You’re the best sister 🥰'));
+
+    // Share button using Web Share API with fallback
+    shareBtn.addEventListener('click', async ()=>{
+      const shareData = {
+        title: 'For Anshika 🌳',
+        text: 'Open this cute tree I made for you!',
+        url: location.href
+      };
+      if (navigator.share){
+        try { await navigator.share(shareData); } catch(e){ /* cancel */ }
+      } else {
+        try {
+          await navigator.clipboard.writeText(location.href);
+          openModal('Link copied! Paste it in WhatsApp/Instagram. ✅');
+        } catch(e){
+          openModal('Could not copy automatically. Long-press address bar to copy the link.');
+        }
+      }
+    });
+  </script>
+</body>
+</html>
